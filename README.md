@@ -8,11 +8,10 @@ TypeScript monorepo (npm workspaces):
 | `server/` | Node web server: Express + Socket.IO                            |
 | `shared/` | Types shared by both sides (e.g. the Socket.IO event contracts) |
 
-## Requirements
+## Getting started $\bullet$ Users
+Please visit the [build](./BUILD.md) instructions documentation to learn more about building the project as a non-developer.
 
-Node 22+ (see `.nvmrc`) and npm.
-
-## Getting started
+## Getting started $\bullet$ Developers
 
 Create a `.env` in the repo root (see [Database](#database)), then:
 

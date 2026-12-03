@@ -1,0 +1,150 @@
+.client {
+    background-color: rgba(50, 50, 50);
+    height: 100%;
+}
+
+.client .container {
+    width: 100vw;
+    height: 100vh;
+    padding: 20px;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.client .player {
+    position: relative;
+    /* As large as fits in .container (100vh minus its 20px padding) at the stream's shape */
+    width: min(100%, calc((100vh - 40px) * var(--aspect)));
+    aspect-ratio: var(--aspect);
+    overflow: hidden;
+    background-color: rgba(0, 0, 0, 1);
+    border-radius: 10px;
+    box-shadow: 10px 10px 50px rgba(0,0,0);
+}
+
+.client canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.client .status {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background-color: rgba(0, 0, 0, 0.6);
+    color: white;
+    font-family: system-ui, sans-serif;
+    text-align: center;
+}
+
+.client .pipVideo {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.client .pipButton {
+    background-color: var(--surface-color);
+}
+
+.client .pipControls {
+    position: absolute;
+    display: flex;
+    gap: 8px;
+    right: 12px;
+    bottom: 12px;
+}
+
+.client .pipOverlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    padding: 20px;
+    background-color: rgba(0, 0, 0, 1);
+    color: white;
+    font-family: system-ui, sans-serif;
+    text-align: center;
+}
+
+.client .pipOverlay p {
+    margin: 0;
+}
+
+/* Teacher-view styling */
+
+.host video {
+    display: grid;
+    grid-template-columns: auto;
+    width:100%;
+    background-color: rgba(0,0,0);
+}
+
+.host {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(320px, 2fr);
+    gap: 24px;
+    align-items: start;
+    min-height: 100vh;
+    padding: 24px;
+    background: var(--background-color);
+    color: var(--text-color);
+}
+
+.hostSide1,
+.hostSide2 {
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: var(--surface-color);
+}
+
+.hostSide1 video {
+    display: block;
+    width: 100%;
+    max-height: 60vh;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    background: var(--text-color);
+    border-radius: 8px;
+    margin-bottom: 4px;
+}
+
+.hostStreamControls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+@media (max-width: 760px) {
+    .host {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 16px;
+    }
+}
+
+.debug {
+    font-family: system-ui, sans-serif;
+    padding: 24px;
+}
+
+.panelHeading {
+    margin: 0 0 12px;
+    padding: 0;
+}

@@ -16,6 +16,21 @@ cp env.template .env
 This project connects to a `mariaDB` database, before running the npm commands listed below
 make sure you have created an empty database in mariaDB.
 
+If you do not wish to install mariadb on your local system you can use docker to create a
+new mariaDB container the project can connect to and interact with 
+```console
+docker run -d \
+  --name mariadb \
+  -e MARIADB_ROOT_PASSWORD=rootpassword \
+  -e MARIADB_DATABASE=app \
+  -e MARIADB_USER=appuser \
+  -e MARIADB_PASSWORD=apppassword \
+  -p 3306:3306 \
+  -v mariadb_data:/var/lib/mysql \
+  --restart unless-stopped \
+  mariadb:11
+```
+
 The following env variables must be defined before running npm
 ```
 # must match local database information

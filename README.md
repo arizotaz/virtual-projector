@@ -10,6 +10,7 @@ TypeScript monorepo (npm workspaces):
 
 ## Getting started $\bullet$ Users
 Please visit the [build](./BUILD.md) instructions documentation to learn more about building the project as a non-developer.
+We also provide a [technical report](./docs/Technical%20Report.docx) with more information regarding this project.
 
 ## Getting started $\bullet$ Developers
 

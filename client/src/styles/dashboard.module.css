@@ -1,3 +1,35 @@
+/* if there is no user logged in */
+.noUser {
+    height: 100%;
+    display: flex;
+    justify-content: right;
+    align-items: center;
+}
+
+.noUserLeftContent {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    justify-content: center;
+}
+
+.noUserRightContent {
+    display: flex;
+    flex: 0.5;
+    height: 100%;
+    padding: 2rem;
+
+    flex-direction: column;
+    justify-content: center;
+    border-left: 2px solid var(--border-color);
+    box-shadow: 0px 0px 10px rgb(0,0,0);
+    background-color: var(--surface-color);
+}
+
+.noUserRightContent p {
+    font-size: 30px;
+}
+
 .homeContent {
     display: flex;
     flex-direction: column;

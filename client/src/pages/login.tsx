@@ -48,7 +48,6 @@ export default function Login() {
                 alignItems: "center",
                 justifyContent: "center",
                 background: "var(--background-color)",
-                fontFamily: "system-ui, sans-serif",
                 padding: 24,
             }}
         >

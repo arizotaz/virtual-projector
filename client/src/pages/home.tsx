@@ -35,15 +35,21 @@ export default function Home() {
     );
 
     if (!user) return (
-        <main>
-            <h1>Virtual Projector</h1>
-            <p>
-                Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                Dicta asperiores dolore, quaerat laboriosam rem nihil placeat
-                aspernatur dignissimos distinctio explicabo dolores totam
-                quibusdam hic consectetur iste rerum iure, eum accusantium.
-            </p>
-            Login <a href="/login">HERE</a>!
+        <main className={styles.noUser}>
+            <div className={styles.noUserLeftContent}>
+                <h1>Virtual Projector</h1>
+            </div>
+
+            <div className={styles.noUserRightContent}>
+                <h2>
+                    Virtual Projector is a light-weight peer-to-peer screen
+                    sharing alternative for traditional projectors. 
+                </h2>
+                <p>
+                    Login <a href="/login">HERE</a>!
+                </p>
+            </div>
+            
         </main>
     );
 

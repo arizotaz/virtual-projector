@@ -20,9 +20,14 @@ export default function Navbar({ user }: { user: AuthUser | undefined | null }) 
     // if user can be resolved => valid sid cookie and session can find them in DB
     async function handleLogout() {
         const endpoint = GetBackendStr("/logout");
-        await fetch(endpoint, {
+        const response = await fetch(endpoint, {
+            method: "POST",
             credentials: "include",
         });
+
+        if (!response.ok) {
+            throw new Error(`Failed to Logout: (${response.status})`);
+        }
         window.location.reload();
     }
 
@@ -30,7 +35,7 @@ export default function Navbar({ user }: { user: AuthUser | undefined | null }) 
         if (user === null) return; // still loading, don't redirect yet
         if (user === undefined) return; // still loading, don't redirect yet
     }, [user]);
-    
+
     return (
         <nav className={`${styles.navbar}`}>
             <div className={`${styles.container}`}>

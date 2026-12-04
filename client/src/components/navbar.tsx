@@ -18,7 +18,6 @@ const ROLE_HOME: Record<string, string> = {
 
 export default function Navbar({ user }: { user: AuthUser | undefined | null }) {
     // if user can be resolved => valid sid cookie and session can find them in DB
-
     async function handleLogout() {
         const endpoint = GetBackendStr("/logout");
         await fetch(endpoint, {
@@ -30,26 +29,15 @@ export default function Navbar({ user }: { user: AuthUser | undefined | null }) 
     useEffect(() => {
         if (user === null) return; // still loading, don't redirect yet
         if (user === undefined) return; // still loading, don't redirect yet
-
-        // const path = window.location.pathname;
-
-        // // redirect authenticated users to their respective panel, otherwise redirect to login
-        // const target = user ? ROLE_HOME[user.role?.toLowerCase() ?? ""] : "/login";
-        // if (!target) return;
-
-        // // infinite redirection-loop prevention
-        // if (path === target || path.startsWith(target + "/")) return;
-
-        // window.location.replace(target);
     }, [user]);
-
+    
     return (
         <nav className={`${styles.navbar}`}>
             <div className={`${styles.container}`}>
                 <div>
                     Virtual Projector
                 </div>
-                <div className={`userContent`}>
+                <div className={`${styles.userContent}`}>
                     {
                         user === null ? (
                             <NavUserLogin user={user} />
@@ -57,6 +45,7 @@ export default function Navbar({ user }: { user: AuthUser | undefined | null }) 
                             <NavUserProfile user={user} />
                         )
                     }
+                    <button className={`${styles.logoutBtn}`} onClick={handleLogout}>Logout</button>
                 </div>
             </div>
         </nav>

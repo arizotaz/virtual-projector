@@ -15,6 +15,12 @@
     color: var(--surface-color);
 }
 
+.userContent {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
 .userProfile {
     display: flex;
     flex-direction: row;
@@ -74,4 +80,9 @@ this is the section to change
     padding: 0px;
     font-size: 0.8rem;
 
+}
+
+/* Logout button styling */
+.logoutBtn {
+    height: 100%;
 }

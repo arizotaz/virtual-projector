@@ -13,6 +13,10 @@
     justify-content: center;
 }
 
+.noUserLeftContent h1 {
+    font-size: 70px;
+}
+
 .noUserRightContent {
     display: flex;
     flex: 0.5;
